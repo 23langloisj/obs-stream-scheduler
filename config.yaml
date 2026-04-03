@@ -1,0 +1,35 @@
+# OBS Stream Scheduler Configuration
+# ====================================
+# Edit this file to control when your stream starts and stops.
+# Times use 24-hour format (e.g., 06:30, 18:00).
+
+# OBS WebSocket connection settings
+# Enable WebSocket in OBS: Tools > WebSocket Server Settings
+obs:
+  host: "localhost"
+  port: 4455
+  password: "your_password_here"   # Set this to match OBS WebSocket password
+
+# Default schedule applied to every day unless overridden below.
+# Set start/stop times in 24-hour format.
+schedule:
+  default:
+    start: "06:30"
+    stop: "18:00"
+
+  # Per-day overrides (uncomment and edit as needed).
+  # Use "off" to skip streaming entirely on that day.
+  # Day names: monday, tuesday, wednesday, thursday, friday, saturday, sunday
+  overrides:
+    # monday:
+    #   start: "07:00"
+    #   stop: "17:00"
+    # tuesday: "off"
+    saturday: "off"
+    sunday: "off"
+
+# Logging settings
+logging:
+  file: "stream_scheduler.log"
+  max_bytes: 5242880        # 5 MB
+  backup_count: 3
