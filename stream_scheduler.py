@@ -19,10 +19,7 @@ CONFIG_PATH = Path(__file__).parent / "config.yaml"
 HEALTH_CHECK_INTERVAL_MIN = 5
 OBS_RETRY_INTERVAL_SEC = 10
 
-# ---------------------------------------------------------------------------
 # Config
-# ---------------------------------------------------------------------------
-
 def load_config():
     with open(CONFIG_PATH, "r") as f:
         return yaml.safe_load(f)
@@ -61,10 +58,7 @@ def is_in_schedule_window(config):
     now_min = now.hour * 60 + now.minute
     return start_min <= now_min < end_min
 
-# ---------------------------------------------------------------------------
 # Logging
-# ---------------------------------------------------------------------------
-
 def setup_logging(config):
     log_cfg = config.get("logging", {})
     log_file = Path(__file__).parent / log_cfg.get("file", "stream_scheduler.log")
@@ -84,10 +78,7 @@ def setup_logging(config):
 
     return logger
 
-# ---------------------------------------------------------------------------
 # OBS Connection
-# ---------------------------------------------------------------------------
-
 class OBSConnection:
     def __init__(self, config, logger):
         self.host = config["obs"]["host"]
@@ -157,10 +148,7 @@ class OBSConnection:
         except Exception as e:
             self.logger.error("Failed to stop stream: %s", e)
 
-# ---------------------------------------------------------------------------
 # Scheduling
-# ---------------------------------------------------------------------------
-
 def build_daily_schedule(obs_conn, config, logger):
     """Clear and rebuild today's schedule jobs. Called once per day at midnight."""
     schedule.clear()
@@ -194,10 +182,7 @@ def health_check(obs_conn, config, logger):
         logger.warning("Health check: stream should be active but isn't - restarting")
         obs_conn.start_stream()
 
-# ---------------------------------------------------------------------------
 # Startup
-# ---------------------------------------------------------------------------
-
 def wait_for_obs(obs_conn, logger):
     """Block until OBS WebSocket is reachable (handles boot-order race)."""
     logger.info("Waiting for OBS WebSocket...")
@@ -214,10 +199,7 @@ def reboot_recovery(obs_conn, config, logger):
     else:
         logger.info("Outside schedule window, stream will start at next scheduled time")
 
-# ---------------------------------------------------------------------------
 # Main
-# ---------------------------------------------------------------------------
-
 def main():
     config = load_config()
     logger = setup_logging(config)
