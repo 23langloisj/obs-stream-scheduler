@@ -13,8 +13,8 @@ obs:
 # Set start/stop times in 24-hour format.
 schedule:
   default:
-    start: "19:12"
-    stop: "19:16"
+    start: "18:45"
+    stop: "18:50"
 
   # Per-day overrides (uncomment and edit as needed).
   # Use "off" to skip streaming entirely on that day.
