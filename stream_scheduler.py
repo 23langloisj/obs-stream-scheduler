@@ -28,7 +28,7 @@ def get_day_schedule(config):
     """Return (start, stop) times for today, or None if the day is off."""
     day_name = datetime.now().strftime("%A").lower()
     sched = config["schedule"]
-    override = sched.get("overrides", {}).get(day_name)
+    override = (sched.get("overrides") or {}).get(day_name)
 
     if override == "off":
         return None
